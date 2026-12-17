@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="parser.js?v=160"></script>
-<script src="store.js?v=160"></script>
+<script src="parser.js?v=161"></script>
+<script src="store.js?v=161"></script>
 <style>
 @font-face{font-family:'Tishina Times';src:url('fonts/times.ttf') format('truetype');font-display:swap}
 :root{
@@ -153,12 +153,13 @@ body{font-family:'Manrope',-apple-system,system-ui,sans-serif;background:var(--b
 .rec .rp{font-size:11px;color:var(--muted);font-weight:600}
 
 /* библиотека — полка как в Apple Books */
-.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;padding-top:8px}
-.book{cursor:pointer;position:relative}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;padding-top:8px}
+.book{cursor:pointer;position:relative;min-width:0}
 .book .cover-wrap{position:relative}
-.book .cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.16);background:var(--bg2);display:block}
-.book .bt{font-size:13.5px;font-weight:700;margin:10px 0 2px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.book .ba{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book .cover{width:100%;max-width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.16);background:var(--bg2);display:block}
+.book .bt{font-size:13.5px;font-weight:700;margin:10px 0 2px;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.book .ba{font-size:12px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.book .cover-ph{width:100%;aspect-ratio:2/3;border-radius:10px;box-sizing:border-box}
 .book .cover-wrap{position:relative}
 .book .bdots{position:absolute;top:8px;right:8px;border:none;background:rgba(0,0,0,.5);color:#fff;
   font-size:15px;font-weight:800;padding:3px 9px 5px;border-radius:999px;cursor:pointer;line-height:1;
@@ -718,8 +719,8 @@ body{font-family:'Manrope',-apple-system,system-ui,sans-serif;background:var(--b
       </div>
     </div>
   </div>
-<script src="reader.js?v=160"></script>
-<script src="app.js?v=160"></script>
-<script src="nowcard.js?v=160"></script>
+<script src="reader.js?v=161"></script>
+<script src="app.js?v=161"></script>
+<script src="nowcard.js?v=161"></script>
 </body>
 </html>
