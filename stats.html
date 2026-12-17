@@ -6,17 +6,17 @@
 <title>Статистика · Тишина</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f4f7;--card:#fff;--ink:#2a2224;--mute:#8d8590;--acc:#bf6052;--acc2:#e8977c;--track:#ebe7ee;--sh:0 10px 28px -14px rgba(130,60,48,.35);--nav:rgba(250,249,251,.85)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150b09;--card:#241310;--ink:#f6e9e2;--mute:#b79a8f;--track:#3a2420;--sh:0 10px 28px -14px #000;--nav:rgba(28,14,11,.85)}}
-:root[data-theme="dark"]{--bg:#150b09;--card:#241310;--ink:#f6e9e2;--mute:#b79a8f;--track:#3a2420;--sh:0 10px 28px -14px #000;--nav:rgba(28,14,11,.85)}
+:root{--bg:#faf6ec;--card:#fffdf7;--ink:#41382a;--mute:#8a7a5f;--acc:#7d9a76;--acc2:#c9d6c2;--track:#eee4d0;--sh:0 10px 28px -14px rgba(160,139,95,.30);--nav:rgba(255,253,247,.92)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#faf6ec;--card:#fffdf7;--ink:#41382a;--mute:#8a7a5f;--track:#eadfc8;--sh:0 10px 28px -14px #000;--nav:rgba(255,253,247,.85)}}
+:root[data-theme="dark"]{--bg:#faf6ec;--card:#fffdf7;--ink:#41382a;--mute:#8a7a5f;--track:#eadfc8;--sh:0 10px 28px -14px #000;--nav:rgba(255,253,247,.85)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Manrope,system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .page{max-width:480px;margin:0 auto}
-.hero{position:relative;height:262px;overflow:hidden;background:#7a2c1d}
+.hero{position:relative;height:262px;overflow:hidden;background:#e9e2d4}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:6% 50%;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 30%,transparent 55%,var(--bg))}
-.back{position:absolute;z-index:2;left:16px;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#2a2224}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--bg))}
+.back{position:absolute;z-index:2;left:16px;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;color:#41382a}
 .sec{padding:0 18px}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:-6px 0 16px;padding:4px;border-radius:99px;background:var(--card);box-shadow:var(--sh);--i:1}
 .seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:var(--acc);transform:translateX(calc(var(--i)*100%));transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
@@ -73,7 +73,7 @@ h3{margin:0 0 4px;font:700 14px Manrope,sans-serif;color:var(--mute)}
 </head>
 <body>
 <div class="page">
-  <div class="hero"><img id="himg" alt="Кот спит на стопке книг рядом с экраном статистики" src="header-stats.jpg">
+  <div class="hero"><img id="himg" alt="Кот спит на стопке книг рядом с экраном статистики" src="hero-light.png">
     
   </div>
 
@@ -96,7 +96,7 @@ h3{margin:0 0 4px;font:700 14px Manrope,sans-serif;color:var(--mute)}
     <div class="card rv act">
       <h3>Активность</h3>
       <div class="tip" id="tip"></div>
-      <svg id="chart" viewBox="0 0 300 120"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bf6052" stop-opacity=".32"/><stop offset="1" stop-color="#bf6052" stop-opacity="0"/></linearGradient></defs></svg>
+      <svg id="chart" viewBox="0 0 300 120"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9a76" stop-opacity=".32"/><stop offset="1" stop-color="#7d9a76" stop-opacity="0"/></linearGradient></defs></svg>
       <div class="lab" id="labs"></div>
     </div>
 
@@ -111,16 +111,16 @@ h3{margin:0 0 4px;font:700 14px Manrope,sans-serif;color:var(--mute)}
       <div class="card mini"><div class="big" id="speed">0</div><h3>стр. в час</h3></div>
     </div>
     <div class="rv" style="margin:18px 0 90px;text-align:center">
-      <button id="resetBtn" style="border:none;cursor:pointer;font:700 15px Manrope,sans-serif;color:#f6e9e2;
-        background:linear-gradient(135deg,#e08a73,#bf6052 55%,#a34a3e);padding:14px 32px;border-radius:999px;
-        box-shadow:0 8px 24px -6px rgba(191,96,82,.6);transition:transform .2s">Сбросить статистику</button>
+      <button id="resetBtn" style="border:none;cursor:pointer;font:700 15px Manrope,sans-serif;color:#fff;
+        background:linear-gradient(135deg,#a9c29f,#7d9a76 55%,#5f7d58);padding:14px 32px;border-radius:999px;
+        box-shadow:0 8px 24px -6px rgba(125,154,118,.6);transition:transform .2s">Сбросить статистику</button>
       <div id="pinWrap" hidden style="margin-top:14px">
         <div style="font:600 13px Manrope,sans-serif;color:var(--mute);margin-bottom:8px">Введите PIN для сброса</div>
         <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font:700 20px Manrope,sans-serif;letter-spacing:8px;
           background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:12px;width:140px;outline:none">
         <div><button id="pinOk" style="margin-top:10px;border:none;cursor:pointer;font:700 14px Manrope,sans-serif;color:#fff;
-          background:#a34a3e;padding:10px 28px;border-radius:999px">Подтвердить</button></div>
-        <div id="pinErr" hidden style="font:600 13px Manrope,sans-serif;color:#e08a73;margin-top:8px">Неверный PIN</div>
+          background:#5f7d58;padding:10px 28px;border-radius:999px">Подтвердить</button></div>
+        <div id="pinErr" hidden style="font:600 13px Manrope,sans-serif;color:#c0392b;margin-top:8px">Неверный PIN</div>
       </div>
     </div>
   </div>
@@ -141,10 +141,10 @@ h3{margin:0 0 4px;font:700 14px Manrope,sans-serif;color:var(--mute)}
   </a>
 </nav>
 <style>
-.navbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(28,14,11,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);padding:8px 0 calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
-.navbtn{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 10.5px Manrope,sans-serif;color:#b79a8f;cursor:pointer;padding:4px 20px;text-decoration:none}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,253,247,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #eadfc8;padding:8px 0 calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
+.navbtn{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 10.5px Manrope,sans-serif;color:#8a7a5f;cursor:pointer;padding:4px 20px;text-decoration:none}
 .navbtn svg{width:24px;height:24px}
-.navbtn.on{color:#c65b4e}
+.navbtn.on{color:#6d8a64}
 </style>
 
 <script>
@@ -335,7 +335,7 @@ function renderGenres(){
   if(!entries.length){$('#genCard').style.display='none';return}
   $('#genCard').style.display='';
   const total=entries.reduce((s,e)=>s+e[1],0);
-  const colors=['#bf6052','#e8977c','#8f3b30','#f0b9a4','#b9a9a4'];
+  const colors=['#7d9a76','#c9d6c2','#5f7d58','#c9d6c2','#d8cbb2'];
   let cum=0,h='',l='';
   entries.forEach(([n,v],i)=>{
     const pct=Math.round(v/total*100);

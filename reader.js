@@ -321,7 +321,7 @@ function updateChrome() {
   paintReaderInk(bookProgress() * 100);
 }
 /* акварельные чернила прогресса ридера */
-const INK_COLORS = ["#a34a3e", "#d9755f", "#e8977c", "#bf6052", "#c4695a"];
+const INK_COLORS = ["#5f7d58", "#9db894", "#c9d6c2", "#7d9a76", "#8fa98a"];
 let rInkShown = 0, rInkRaf = null;
 function paintReaderInk(target) {
   const el = $("rInk"), fill = $("rInkFill");

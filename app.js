@@ -108,7 +108,7 @@ function renderShelf() {
   const inkEl = v.querySelector("#heroInk");
   const inkFill = v.querySelector("#heroInkFill");
   const targetP = pct(cur);
-  const INK = ["#a34a3e", "#d9755f", "#e8977c", "#bf6052", "#c4695a"];
+  const INK = ["#5f7d58", "#9db894", "#c9d6c2", "#7d9a76", "#8fa98a"];
   inkFill.style.background = `linear-gradient(to right, ${INK.map((c, i) =>
     `${c} ${(i / (INK.length - 1) * 100).toFixed(1)}%`).join(", ")})`;
   /* чернила растекаются до прогресса */

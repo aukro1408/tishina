@@ -1,7 +1,7 @@
 /* nowcard.js — свечение карточки «Читаю сейчас» из цветов обложки + цитата */
 (function() {
   const CACHE_KEY = "tishina.nowcard.colors";
-  const FALLBACK = ["#a34a3e", "#d9755f", "#c65b4e", "#e8977c"];
+  const FALLBACK = ["#5f7d58", "#9db894", "#6d8a64", "#c9d6c2"];
 
   function getCache() {
     try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}"); } catch (e) { return {}; }
@@ -163,10 +163,10 @@
 .hero-card .hero-cover,.hero-card .hero-info{position:relative;z-index:1}
 .nowcard-spot{position:absolute;border-radius:50%;filter:blur(38px);opacity:.5;animation:nowcardfloat 14s ease-in-out infinite}
 @keyframes nowcardfloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-8%) scale(1.08)}66%{transform:translate(-5%,6%) scale(.94)}}
-.nowcard-shade{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,rgba(20,8,5,.45))}
+.nowcard-shade{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,rgba(122,108,85,.20))}
 .nowcard-quote{display:flex;gap:8px;margin:8px 0 10px;align-items:flex-start}
-.nowcard-qline{flex:0 0 3px;align-self:stretch;background:#c65b4e;border-radius:2px;opacity:.9}
-.nowcard-qtext{font-style:italic;font-family:'Tishina Times',Georgia,serif;font-size:14px;line-height:1.5;color:#b79a8f;opacity:.95;
+.nowcard-qline{flex:0 0 3px;align-self:stretch;background:#6d8a64;border-radius:2px;opacity:.9}
+.nowcard-qtext{font-style:italic;font-family:'Tishina Times',Georgia,serif;font-size:14px;line-height:1.5;color:#8a7a5f;opacity:.95;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}`;
   const st = document.createElement("style");
   st.textContent = css;
